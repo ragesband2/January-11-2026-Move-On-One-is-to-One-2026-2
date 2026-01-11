@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Move On One is to One 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 65, 108, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #e94560;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(233, 69, 96, 0.2);
+            font-weight: bold;
+            color: #ff416c;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .clickable {
+            cursor: pointer;
+            color: #ff4b2b;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .clickable:hover {
+            color: #ff6b6b;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.7);
+        }
+        
+        .clickable::after {
+            content: '🔊';
+            position: absolute;
+            right: -20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .clickable:hover::after {
+            opacity: 1;
+        }
+        
+        .image-container {
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 0 auto;
+            transition: all 2s ease;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+        
+        .image-container:hover {
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.8);
+        }
+        
+        .image-container:hover img {
+            filter: hue-rotate(90deg) saturate(150%);
+            transform: scale(1.1);
+        }
+        
+        .quote-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ff416c;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+            background: #ff416c;
+            animation: pulse 1.5s infinite;
+            opacity: 0;
+        }
+        
+        .speaking .voice-indicator {
+            opacity: 1;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 65, 108, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 65, 108, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 65, 108, 0);
+            }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Move On One is to One 2026</h1>
+        <p class="subtitle">Ang Tamang Paraan ng Pag-Move On</p>
+    </header>
+    
+    <div class="container">
+        <div class="controls">
+            <button id="maleVoiceBtn">Lalaki Boses</button>
+            <button id="femaleVoiceBtn">Babae Boses</button>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Konsepto</th>
+                        <th>Paliwanag</th>
+                        <th>Visual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="clickable" data-text="Ang ex vs. bago yun kasi ang ex kasi puso durog.">Ex vs. Bago</span></td>
+                        <td>Ang ex ay puso durog, ang bago ay pagkakataon para sa bagong simula.</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/exvsnew/200/200.jpg" alt="Ex vs Bago">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" data-text="Yung utak oo kaya pagmamahal kayo guys ibigay mo muna sa kanila utak nila.">Utak vs. Puso</span></td>
+                        <td>Ang pagmamahal nasa hypothalamus, isip-tayo isip. Ang utak ang mas mahalaga bago ibigay ang puso.</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/brainvsheart/200/200.jpg" alt="Utak vs Puso">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" data-text="Spider ex ka ba dadamihin natin mga kabit natin. Kapag sya nangalunya mangangabit na kami.">Adultery vs. Concubinage</span></td>
+                        <td>Kapag ang ex ay nangaluna, mangangabit na tayo. Dapat concubinage vs. adultery na tayo.</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/adulteryvsconcubinage/200/200.jpg" alt="Adultery vs Concubinage">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" data-text="Ang tawag sa kanya tanga. Kasi pag nakipagbreak tayo gg ayaw nating gawin yun.">Tanga vs. Talo</span></td>
+                        <td>Ang taong nag-break sa puso ay tanga. Kung break siya, hindi loyal siya.</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/tangavstalo/200/200.jpg" alt="Tanga vs Talo">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" data-text="Ang moving on guys alamin muna kung anong nangyari sa past. Babalikan pa ba hindi na.">Moving On</span></td>
+                        <td>Alamin muna ang nangyari sa past. Ang babalikan lang ay ang matino at may matured na utak.</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/movingon/200/200.jpg" alt="Moving On">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" data-text="365 days 365 jowas in 1 year. Kapag Santa Claus ka ba? Ber months ka ba.">365 Jowas</span></td>
+                        <td>Bagong taon, bagong jowa. 365 days, 365 jowas in 1 year.</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/365jowas/200/200.jpg" alt="365 Jowas">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <div class="image-container"></div>
+                        <td><span class="clickable" data-text="Basketball ka ba? Kapag na-shoot ko yung bola ko. Aasa ako na babalik ka.">Basketball Analogy</span></td>
+                        <td>Kapag na-shoot ang bola sa kabila, asahan mong babalik. Kapag hindi na-shoot, may third party na yun.</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/basketball/200/200.jpg" alt="Basketball Analogy">
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="quote-box">
+            <p><span class="clickable" data-text="Mahal ko sila. Mahal ko mga jowas ko.">Mahal ko sila. Mahal ko mga jowas ko.</span></p>
+            <p><span class="clickable" data-text="Basta talaga ah. Sinasabi ko na sa kanila ha. Yung mga sabit guys. Madugo yun e Delikado e ngayon magdrama tayo ngayon.">Basta talaga ah. Sinasabi ko na sa kanila ha. Yung mga sabit guys. Madugo yun e Delikado e ngayon magdrama tayo ngayon.</span></p>
+        </div>
+        
+        <div class="quote-box">
+            <p><span class="clickable" data-text="Moral lesson guys. Timplahin natin utak. Move on kasi isang beses lang. Break isang beses lang e. Bahala siya.">Moral lesson: Timplahin natin utak. Move on kasi isang beses lang. Break isang beses lang e. Bahala siya.</span></p>
+        </div>
+
+         <div class="quote-box">
+            <p><span class="clickable" data-text="Ganito mag-move on sa one is to one 
+
+Yung ex vs. bago yun kasi ang ex kasi puso durog. Yung utak oo kaya pagmamahal kayo guys ibigay mo muna sa kanila utak nila. Yun mas mahalagang gawin bago sukli puso. Ang tanga guys kapag puso yung nakipagbreak. Ibreak na natin ito sa utak. Wala sa puso yung pagmamahal nasa hypothalamus isip-tayo isip. Spider ex ka ba dadamihin natin mga kabit natin. Kapag sya nangalunya mangangabit na kami. Ganun yun kaya magkaiba yung adultery vs. concubinage. Dapat concubinage vs. adultery na tayo guys. Kasi kapag yan binigay natin ng buo. Alamin muna natin kung 2 choices guys kung break ba sya o hindi kasi kung break yan guys hindi loyal yan. Ang tawag sa kanya tanga. Kasi pag nakipagbreak tayo gg ayaw nating gawin yun. Kasi una sa lahat alamin muna natin kung sila nayun. Magkaiba yung siya lang wala ng iba sa sila lang wala ng iba. Ang tanga guys yung sya lang wala ng iba. Kasi alamin mo muna kung tatagal ito. Yun yung term na ex guys. Kasi yung green flag kasi na dadami dadami utak guys. Ito talaga yung tamang tao guys. Kasi kapag utak oo. Sukli natin utak niya straight horizontal si third party. Pero ang problema yung ganto vertical hindi horizontal sya maghahabol kung ayaw nya na. Kasi online ka ba? Netflix ko silang lahat. Dito tayo focus sa utak. Kasi pag fofocus tayo sa puso. Wala tayong mapapala diyan. Talo tayo diyan. Kasi pag fofocus tayo sa puso alamin mo muna kung loyal ito o hindi kasi kung hindi loyal yan. Gg gawin natin siyang tanga pabalik. Ang moving on guys alamin muna kung anong nangyari sa past. Babalikan pa ba hindi na. Ang babalikan lang natin guys yung matino. Matured utak guys logical. Irrational thinking puso kasi kung kakapit tayo dito sa puso. Yung gagamba dito gagamba dun. Tampalasan gaganon na talaga bigwas na kaagad yun. Sulok guys. Kasi guys ito ha isip ko kasi parang ano ang bisto kasi guys utak e yung hindi bisto puso. Yun yung ano kinakatakot natin. Kasi guys yung love na yan guys kaya nga dapat babae talaga manligaw e. Pag lalaki talaga kaya ayoko ng ano e ex 1 is to 1 e. Damihin natin ito damihin natin ito. Kasi guys yung online guys mas safe yung online guys. Ang problema guys kaya lang ako nahirapan. Ganito makipag-kaibigan ah (Mahal ko sila X 2) Mahal ko mga jowas ko. Ok nayun guys kasi pag binura natin ito sa dilim guys yun ang mahirap guys e. Kaya pala dati guys ayoko makipagkaibigan sa ibang babae. May dahilan yun kung bakit. Yung mga ex na kinasal sa third party. Yung madugo guys. Kaya talaga nakakasira yung ano friendship sa relationship guys. Ang friendship guys dito yung masakit guys dito sa puso. Hahabol tayo ng lakas dito sa utak guys. Kung gusto nating makalimutan yung ano nila puso nila. Damihin natin utak nila guys. Kapag inutakan sa selos na ito. Puso na ito guys. Maseselos sila sa utak nila. Mas better yung mga bagong darating kaysa puso guys. Logical math guys. Ang puso minus (subtract X 3) Ang ano naman yung hypothalamus guys sa utak dadami na dadami yung kabit. Doon tayo kukuha ng lakas guys. Kapag nag-focus ka sa isa talo ka diyan. Yun yung kinakatakot ko kaya pala ang hirap mag-move on kasi isa lang tapos bisto. Kapag nagbanggaan ka ba? Bakit? Gg ex vs. third party. Dapat bagong taon bagong ex guys. 365 days 365 jowas in 1 year. Kapag Santa Claus ka ba? Ber months ka ba. 120 na mga jowas natin okay yun. Problema nga lang kasi sa one is to one kasi na 3 month rule guys. Ito talaga yung pinakamahirap. Kasi alamin mo muna kung loyal kasi iba kasi kapag friends kasi ang ano kasi guys yung premature guys. Alamin mo muna. Kasi ang sabi kasi ni third party sakin sa atin. Sample mag-inggat ka sa mga online guys. Hindi natin alam kung ano. Kung loyal ba ito o hindi. Kasi ang loyal guys dito tayo sa utak guys. Ang hindi loyal guys puso. Huwag ka pumasok doon kasi alam kong binaril ka ba? Bakit? Talo na sya. Ganun kaagad yun guys. Dito talaga problema e ikot-ikot tayo sa utak. Kapag sya nagbago ng nararamdaman siya tanga hindi tayo. Ang ano talaga kasi ang utak guys. Hindi ka talaga gagawin tanga nun e. Kakapitin mo yung buong lakas mo doon. Kasi pag minahal mo na sarili mo. Masaya ka na sa bagong darating. Kasi kapag yung ano na toh yung self-love na ito ay hindi selflove yun. Katangahan yun e. Dito yun e sa puso. Para hindi ka maging tanga. Pasok tayo dito sa utak. Kasi pagpasok tayo doon. Alam natin yung lesson na ano e. Akin na yung mga yun. Delikado kasi dapat lahatin mo na. (Mahal ko sila X 2) Mahal ko mga jowas ko. Basta talaga ah. Sinasabi ko na sa kanila ha. Yung mga sabit guys. Madugo yun e Delikado e ngayon magdrama tayo ngayon. Ito guys magpick up line na tayo ngayon guys. Ito 1 is to 1 madugo ito guys ha. Basketball ka ba? Kapag na-shoot ko yung bola ko. Aasa ako na babalik ka. Yun yon bakit dito may problema yung puso. Kapag na-shoot sa kabila. Pero iba yung nagpa-shoot hindi na-shoot may third party nayan. Yun yon kapag nagshoot ako ng maraming bola. Dadami mga kabit. Panalo dito utak. Kasi kapag hindi na-shoot yung bola delikado e. Dadami nga si ex vs. third party. Yun ang mahirap. Damihan natin yan damihan natin mga kabit. Yun lang guys kaya moral lesson guys. Timplahin natin utak. Move on kasi isang beses lang. Break isang beses lang e. Bahala siya. Kapag siya nakipagbreak guys puso. Ibre-break natin sya pabalik. Para kapag may sabit na sya. Natauhan may kawawa na dito sa isla. Gaganun na sya kaagad. Sya maghabol ako wala na. Kasi pag ako pa naghabol. Dadami nga yung adultery nya sa utak. May sabit na dito. Huwag tayo kumapit dito guys patalim ito guys ha. Puso dito na ganto sya naghabol. Ayaw nya na masaya na sya sa iba. Ang sakit yun guys masikip yun sa dibdib guys. Gaganto tayo sa utak. Sya maghabol wala na yon. Sya maghabol patay na sementeryo na si ex burado na sya legit. Mangabit na kami sa mga isla dahil yun talaga yung tamang gawin. 
+">Ganito mag-move on sa one is to one 
+
+Yung ex vs. bago yun kasi ang ex kasi puso durog. Yung utak oo kaya pagmamahal kayo guys ibigay mo muna sa kanila utak nila. Yun mas mahalagang gawin bago sukli puso. Ang tanga guys kapag puso yung nakipagbreak. Ibreak na natin ito sa utak. Wala sa puso yung pagmamahal nasa hypothalamus isip-tayo isip. Spider ex ka ba dadamihin natin mga kabit natin. Kapag sya nangalunya mangangabit na kami. Ganun yun kaya magkaiba yung adultery vs. concubinage. Dapat concubinage vs. adultery na tayo guys. Kasi kapag yan binigay natin ng buo. Alamin muna natin kung 2 choices guys kung break ba sya o hindi kasi kung break yan guys hindi loyal yan. Ang tawag sa kanya tanga. Kasi pag nakipagbreak tayo gg ayaw nating gawin yun. Kasi una sa lahat alamin muna natin kung sila nayun. Magkaiba yung siya lang wala ng iba sa sila lang wala ng iba. Ang tanga guys yung sya lang wala ng iba. Kasi alamin mo muna kung tatagal ito. Yun yung term na ex guys. Kasi yung green flag kasi na dadami dadami utak guys. Ito talaga yung tamang tao guys. Kasi kapag utak oo. Sukli natin utak niya straight horizontal si third party. Pero ang problema yung ganto vertical hindi horizontal sya maghahabol kung ayaw nya na. Kasi online ka ba? Netflix ko silang lahat. Dito tayo focus sa utak. Kasi pag fofocus tayo sa puso. Wala tayong mapapala diyan. Talo tayo diyan. Kasi pag fofocus tayo sa puso alamin mo muna kung loyal ito o hindi kasi kung hindi loyal yan. Gg gawin natin siyang tanga pabalik. Ang moving on guys alamin muna kung anong nangyari sa past. Babalikan pa ba hindi na. Ang babalikan lang natin guys yung matino. Matured utak guys logical. Irrational thinking puso kasi kung kakapit tayo dito sa puso. Yung gagamba dito gagamba dun. Tampalasan gaganon na talaga bigwas na kaagad yun. Sulok guys. Kasi guys ito ha isip ko kasi parang ano ang bisto kasi guys utak e yung hindi bisto puso. Yun yung ano kinakatakot natin. Kasi guys yung love na yan guys kaya nga dapat babae talaga manligaw e. Pag lalaki talaga kaya ayoko ng ano e ex 1 is to 1 e. Damihin natin ito damihin natin ito. Kasi guys yung online guys mas safe yung online guys. Ang problema guys kaya lang ako nahirapan. Ganito makipag-kaibigan ah (Mahal ko sila X 2) Mahal ko mga jowas ko. Ok nayun guys kasi pag binura natin ito sa dilim guys yun ang mahirap guys e. Kaya pala dati guys ayoko makipagkaibigan sa ibang babae. May dahilan yun kung bakit. Yung mga ex na kinasal sa third party. Yung madugo guys. Kaya talaga nakakasira yung ano friendship sa relationship guys. Ang friendship guys dito yung masakit guys dito sa puso. Hahabol tayo ng lakas dito sa utak guys. Kung gusto nating makalimutan yung ano nila puso nila. Damihin natin utak nila guys. Kapag inutakan sa selos na ito. Puso na ito guys. Maseselos sila sa utak nila. Mas better yung mga bagong darating kaysa puso guys. Logical math guys. Ang puso minus (subtract X 3) Ang ano naman yung hypothalamus guys sa utak dadami na dadami yung kabit. Doon tayo kukuha ng lakas guys. Kapag nag-focus ka sa isa talo ka diyan. Yun yung kinakatakot ko kaya pala ang hirap mag-move on kasi isa lang tapos bisto. Kapag nagbanggaan ka ba? Bakit? Gg ex vs. third party. Dapat bagong taon bagong ex guys. 365 days 365 jowas in 1 year. Kapag Santa Claus ka ba? Ber months ka ba. 120 na mga jowas natin okay yun. Problema nga lang kasi sa one is to one kasi na 3 month rule guys. Ito talaga yung pinakamahirap. Kasi alamin mo muna kung loyal kasi iba kasi kapag friends kasi ang ano kasi guys yung premature guys. Alamin mo muna. Kasi ang sabi kasi ni third party sakin sa atin. Sample mag-inggat ka sa mga online guys. Hindi natin alam kung ano. Kung loyal ba ito o hindi. Kasi ang loyal guys dito tayo sa utak guys. Ang hindi loyal guys puso. Huwag ka pumasok doon kasi alam kong binaril ka ba? Bakit? Talo na sya. Ganun kaagad yun guys. Dito talaga problema e ikot-ikot tayo sa utak. Kapag sya nagbago ng nararamdaman siya tanga hindi tayo. Ang ano talaga kasi ang utak guys. Hindi ka talaga gagawin tanga nun e. Kakapitin mo yung buong lakas mo doon. Kasi pag minahal mo na sarili mo. Masaya ka na sa bagong darating. Kasi kapag yung ano na toh yung self-love na ito ay hindi selflove yun. Katangahan yun e. Dito yun e sa puso. Para hindi ka maging tanga. Pasok tayo dito sa utak. Kasi pagpasok tayo doon. Alam natin yung lesson na ano e. Akin na yung mga yun. Delikado kasi dapat lahatin mo na. (Mahal ko sila X 2) Mahal ko mga jowas ko. Basta talaga ah. Sinasabi ko na sa kanila ha. Yung mga sabit guys. Madugo yun e Delikado e ngayon magdrama tayo ngayon. Ito guys magpick up line na tayo ngayon guys. Ito 1 is to 1 madugo ito guys ha. Basketball ka ba? Kapag na-shoot ko yung bola ko. Aasa ako na babalik ka. Yun yon bakit dito may problema yung puso. Kapag na-shoot sa kabila. Pero iba yung nagpa-shoot hindi na-shoot may third party nayan. Yun yon kapag nagshoot ako ng maraming bola. Dadami mga kabit. Panalo dito utak. Kasi kapag hindi na-shoot yung bola delikado e. Dadami nga si ex vs. third party. Yun ang mahirap. Damihan natin yan damihan natin mga kabit. Yun lang guys kaya moral lesson guys. Timplahin natin utak. Move on kasi isang beses lang. Break isang beses lang e. Bahala siya. Kapag siya nakipagbreak guys puso. Ibre-break natin sya pabalik. Para kapag may sabit na sya. Natauhan may kawawa na dito sa isla. Gaganun na sya kaagad. Sya maghabol ako wala na. Kasi pag ako pa naghabol. Dadami nga yung adultery nya sa utak. May sabit na dito. Huwag tayo kumapit dito guys patalim ito guys ha. Puso dito na ganto sya naghabol. Ayaw nya na masaya na sya sa iba. Ang sakit yun guys masikip yun sa dibdib guys. Gaganto tayo sa utak. Sya maghabol wala na yon. Sya maghabol patay na sementeryo na si ex burado na sya legit. Mangabit na kami sa mga isla dahil yun talaga yung tamang gawin. 
+</span></p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2026 Move On One is to One. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        let selectedVoice = null;
+        let maleVoice = null;
+        let femaleVoice = null;
+        
+        // Load voices
+        function loadVoices() {
+            const voices = synth.getVoices();
+            
+            // Find male and female voices
+            maleVoice = voices.find(voice => voice.name.includes('Male') || voice.name.includes('male')) || voices[0];
+            femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.name.includes('female')) || voices[1];
+            
+            // Default to male voice
+            selectedVoice = maleVoice;
+        }
+        
+        // Ensure voices are loaded
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        loadVoices();
+        
+        // Voice selection buttons
+        document.getElementById('maleVoiceBtn').addEventListener('click', () => {
+            selectedVoice = maleVoice;
+            speak('Lalaki boses ang napili.');
+        });
+        
+        document.getElementById('femaleVoiceBtn').addEventListener('click', () => {
+            selectedVoice = femaleVoice;
+            speak('Babae boses ang napili.');
+        });
+        
+        // Function to speak text
+        function speak(text) {
+            // Cancel any ongoing speech
+            synth.cancel();
+            
+            // Create utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.voice = selectedVoice;
+            utterance.rate = 0.9; // Slightly slower for better comprehension
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Add speaking indicator
+            document.body.classList.add('speaking');
+            
+            // Remove speaking indicator when done
+            utterance.onend = () => {
+                document.body.classList.remove('speaking');
+            };
+            
+            // Speak the text
+            synth.speak(utterance);
+        }
+        
+        // Add click event to all clickable elements
+        document.querySelectorAll('.clickable').forEach(element => {
+            element.addEventListener('click', () => {
+                const text = element.getAttribute('data-text');
+                speak(text);
+            });
+        });
+    </script>
+</body>
+</html>
